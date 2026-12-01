@@ -1,0 +1,12 @@
+# advent of code
+input.txt
+example.txt
+
+# vscode
+.vscode/
+!.vscode/extensions.json
+
+# python
+__pycache__/
+.venv/
+.ruff_cache/
