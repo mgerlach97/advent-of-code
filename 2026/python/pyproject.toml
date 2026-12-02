@@ -13,9 +13,10 @@ build-backend = "uv_build"
 
 [project.scripts]
 day01 = "day01.main:main"
+day02 = "day02.solution02:main"
 
 [tool.uv.build-backend]
-module-name = ["day01"]
+module-name = ["day01", "day02"]
 module-root = ""
 namespace = true
 
