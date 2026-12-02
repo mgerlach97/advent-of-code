@@ -12,7 +12,7 @@ requires = ["uv_build >= 0.13"]
 build-backend = "uv_build"
 
 [project.scripts]
-day01 = "day01.main:main"
+day01 = "day01.solution01:main"
 day02 = "day02.solution02:main"
 
 [tool.uv.build-backend]

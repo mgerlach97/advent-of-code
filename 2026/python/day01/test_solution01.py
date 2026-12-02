@@ -1,6 +1,6 @@
 import pytest
 
-from day01.main import identify_most_common_ids
+from day01.solution01 import identify_most_common_ids
 
 
 @pytest.mark.parametrize(
