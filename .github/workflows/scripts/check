@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
+import subprocess
 from enum import StrEnum
 from pathlib import Path
-import subprocess
 
 _CURRENT_FILE_PATH = Path(__file__).parent
 _PROJECT_ROOT = _CURRENT_FILE_PATH.parent.parent.parent
@@ -11,7 +11,7 @@ _IGNORED_ROOT_DIRECTORIES = {".git", ".github", ".vscode"}
 
 class Language(StrEnum):
     PYTHON = "python"
-    RUST = "rust"
+    TYPESCRIPT = "ts"
 
 
 def _check_python(project_dir: Path):
@@ -21,6 +21,13 @@ def _check_python(project_dir: Path):
     _run(["uv", "run", "pytest"], cwd=project_dir)
 
 
+def _check_typescript(project_dir: Path):
+    _run(["npm", "ci"], cwd=project_dir)
+    _run(["npx", "tsc", "--noEmit"], cwd=project_dir)
+    _run(["npm", "run", "format:check"], cwd=project_dir)
+    _run(["npm", "test"], cwd=project_dir)
+
+
 def _run(command: list[str], cwd: Path):
     print(f"\n### Running '{' '.join(command)}' in {cwd} ###", flush=True)
     subprocess.run(command, cwd=cwd, check=True)
@@ -28,7 +35,7 @@ def _run(command: list[str], cwd: Path):
 
 if __name__ == "__main__":
     for year_dir in _PROJECT_ROOT.iterdir():
-        if not year_dir.is_dir() and year_dir.name not in _IGNORED_ROOT_DIRECTORIES:
+        if not year_dir.is_dir() or year_dir.name in _IGNORED_ROOT_DIRECTORIES:
             continue
 
         for language in Language:
@@ -40,3 +47,5 @@ if __name__ == "__main__":
             match language:
                 case Language.PYTHON:
                     _check_python(language_dir)
+                case Language.TYPESCRIPT:
+                    _check_typescript(language_dir)

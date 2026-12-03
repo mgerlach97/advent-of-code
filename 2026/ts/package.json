@@ -1,18 +1,22 @@
 {
-  "name": "ts",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "day01": "tsx day01/main.ts",
-    "test": "vitest"
-  },
-  "keywords": [],
-  "type": "module",
-  "devDependencies": {
-    "@types/node": "^26.6.11",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
-  }
+    "name": "ts",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "day01": "tsx day01/main.ts",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "keywords": [],
+    "type": "module",
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "prettier": "^3.10.2",
+        "tsx": "^4.23.15",
+        "typescript": "^7.0.2",
+        "vitest": "^5.1.2"
+    }
 }
