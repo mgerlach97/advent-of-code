@@ -15,9 +15,10 @@ build-backend = "uv_build"
 day01 = "day01.solution01:main"
 day02 = "day02.solution02:main"
 day03 = "day03.solution03:main"
+day04 = "day04.solution04:main"
 
 [tool.uv.build-backend]
-module-name = ["day01", "day02", "day03"]
+module-name = ["day01", "day02", "day03", "day04"]
 module-root = ""
 namespace = true
 
