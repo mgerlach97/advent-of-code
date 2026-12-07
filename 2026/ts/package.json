@@ -5,6 +5,7 @@
     "main": "index.js",
     "scripts": {
         "day01": "tsx day01/main.ts",
+        "day02": "tsx day02/main.ts",
         "test": "vitest run",
         "test:watch": "vitest",
         "format": "prettier --write .",
