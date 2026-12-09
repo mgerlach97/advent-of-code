@@ -10,6 +10,7 @@
         "day04": "tsx day04/main.ts",
         "day05": "tsx day05/main.ts",
         "day06": "tsx day06/main.ts",
+        "day07": "tsx day07/main.ts",
         "test": "vitest run",
         "test:watch": "vitest",
         "format": "prettier --write .",
@@ -23,5 +24,8 @@
         "tsx": "^4.23.15",
         "typescript": "^7.0.2",
         "vitest": "^5.1.2"
+    },
+    "dependencies": {
+        "ml-matrix": "^6.15.1"
     }
 }
