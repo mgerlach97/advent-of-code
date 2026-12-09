@@ -11,6 +11,7 @@
         "day05": "tsx day05/main.ts",
         "day06": "tsx day06/main.ts",
         "day07": "tsx day07/main.ts",
+        "day08": "tsx day08/main.ts",
         "test": "vitest run",
         "test:watch": "vitest",
         "format": "prettier --write .",
