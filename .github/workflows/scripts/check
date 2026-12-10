@@ -12,6 +12,7 @@ _IGNORED_ROOT_DIRECTORIES = {".git", ".github", ".vscode"}
 class Language(StrEnum):
     PYTHON = "python"
     TYPESCRIPT = "ts"
+    RUST = "rust"
 
 
 def _check_python(project_dir: Path):
@@ -26,6 +27,14 @@ def _check_typescript(project_dir: Path):
     _run(["npx", "tsc", "--noEmit"], cwd=project_dir)
     _run(["npm", "run", "format:check"], cwd=project_dir)
     _run(["npm", "test"], cwd=project_dir)
+
+
+def _check_rust(project_dir: Path):
+    _run(["cargo", "fmt", "--all", "--check"], cwd=project_dir)
+    _run(
+        ["cargo", "clippy", "--workspace", "--all-targets", "--", "-D", "warnings"],
+        cwd=project_dir,
+    )
 
 
 def _run(command: list[str], cwd: Path):
@@ -49,3 +58,5 @@ if __name__ == "__main__":
                     _check_python(language_dir)
                 case Language.TYPESCRIPT:
                     _check_typescript(language_dir)
+                case Language.RUST:
+                    _check_rust(language_dir)
