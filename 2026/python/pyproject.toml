@@ -20,6 +20,7 @@ day05 = "day05.solution05:main"
 day06 = "day06.solution06:main"
 day07 = "day07.solution07:main"
 day08 = "day08.solution08:main"
+day10 = "day10.solution10:main"
 
 [tool.uv.build-backend]
 module-name = [
@@ -31,6 +32,7 @@ module-name = [
     "day06",
     "day07",
     "day08",
+    "day10",
 ]
 module-root = ""
 namespace = true
